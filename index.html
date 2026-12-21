@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Rodapés para Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="hero-badge">🦶 Vitrine de componentes</span>
+      <button class="theme-btn" id="themeBtn" type="button">🌙 Tema escuro</button>
+    </div>
+    <h1>Rodapés prontos para o seu site</h1>
+    <p>Modelos completos de rodapé (footer) em HTML + CSS puro: simples, completos com colunas, escuros, coloridos e feitos para negócios como cafeteria, barbearia, clínica e pizzaria. Veja ao vivo, clique em <strong>Ver código</strong> e copie.</p>
+    <div class="hero-stats">
+      <span><b>20</b> modelos</span>
+      <span><b>6</b> categorias</span>
+      <span>HTML + CSS <b>para copiar</b></span>
+      <span>Responsivo <b>no celular</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <label class="search-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Buscar: cafeteria, escuro, newsletter, loja..." autocomplete="off">
+    </label>
+    <div class="filters" id="filters"></div>
+  </div>
+
+  <p class="count-line" id="countLine"></p>
+  <main class="grid" id="grid"></main>
+  <div class="empty" id="empty">
+    <strong>Nenhum rodapé encontrado</strong>
+    Tente outra palavra ou limpe o filtro de categoria.
+  </div>
+
+  <section class="how">
+    <h2>Como usar no seu site</h2>
+    <p>Cada modelo já vem pronto: é só trocar o nome da empresa, os links, o telefone e as redes sociais pelos seus.</p>
+    <div class="steps">
+      <div class="step"><b class="num">1</b><h3>Copie o HTML</h3><p>Clique em <strong>Ver código</strong> e copie o HTML. Cole no final do seu <code>index.html</code>, logo antes de fechar o <code>&lt;/body&gt;</code>.</p></div>
+      <div class="step"><b class="num">2</b><h3>Copie o CSS</h3><p>Copie o CSS e cole no final do seu <code>style.css</code>. As classes de cada modelo têm prefixo próprio, então não brigam com o resto do site.</p></div>
+      <div class="step"><b class="num">3</b><h3>Troque os dados</h3><p>Substitua nome, links (<code>href="#"</code>), endereço, telefone e o ano. No celular, as colunas empilham sozinhas.</p></div>
+    </div>
+    <div class="tip">
+      💡 <strong>Dica — ano automático:</strong> em vez de escrever o ano na mão, coloque <code>&lt;span id="ano"&gt;&lt;/span&gt;</code> no rodapé e este JavaScript no final da página. O ano se atualiza sozinho todo ano novo:
+      <br><code>&lt;script&gt;document.getElementById('ano').textContent = new Date().getFullYear();&lt;/script&gt;</code>
+      <br><button class="btn" id="copyYear" type="button" style="margin-top:12px">📋 Copiar esse código</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <span class="cat-chip" id="modalCat"></span>
+      <button class="close-btn" id="closeBtn" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="preview"><iframe id="modalFrame" title="Prévia do rodapé"></iframe></div>
+    <div class="modal-body">
+      <div class="copy-row">
+        <button class="btn primary" id="copyAll" type="button">📋 Copiar HTML + CSS juntos</button>
+        <button class="btn" id="copyHtml" type="button">Copiar só o HTML</button>
+        <button class="btn" id="copyCss" type="button">Copiar só o CSS</button>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>HTML — cole antes do &lt;/body&gt;</span><button type="button" data-copy="html">Copiar</button></div>
+        <pre id="codeHtml"></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>CSS — cole no final do style.css</span><button type="button" data-copy="css">Copiar</button></div>
+        <pre id="codeCss"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copiado!</div>
+
+<script src="script.js"></script>
+</body>
+</html>
